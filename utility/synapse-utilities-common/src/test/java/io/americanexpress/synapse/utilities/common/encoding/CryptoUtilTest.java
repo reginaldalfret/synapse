@@ -71,18 +71,23 @@ class CryptoUtilTest {
 
     @Test
     void encrypt_neverContainsPlusOrSlash() {
-        String encrypted = CryptoUtil.encrypt(DECRYPTED_VALUE);
-        assertFalse(encrypted.contains("+"), "Encrypted string should not contain '+'");
-        assertFalse(encrypted.contains("/"), "Encrypted string should not contain '/'");
+        for (int i = 0; i < 50; i++) {
+            String input = DECRYPTED_VALUE + "-sample-" + i + "-" + "x".repeat(i % 17);
+            String encrypted = CryptoUtil.encrypt(input);
+            assertFalse(encrypted.contains("+"), "Encrypted string should not contain '+'");
+            assertFalse(encrypted.contains("/"), "Encrypted string should not contain '/'");
+        }
     }
 
     @Test
     void roundTrip_givenArbitraryString_expectedDecryptedMatchesOriginal() {
-        String original = "AmericanExpress-Synapse-Testing-2026!";
-        String encrypted = CryptoUtil.encrypt(original);
-        assertFalse(encrypted.contains("+"));
-        assertFalse(encrypted.contains("/"));
-        String decrypted = CryptoUtil.decrypt(encrypted);
-        assertEquals(original, decrypted);
+        for (int i = 0; i < 50; i++) {
+            String original = "AmericanExpress-Synapse-Testing-2026!-#" + i + "-" + "aB3".repeat(i % 13);
+            String encrypted = CryptoUtil.encrypt(original);
+            assertFalse(encrypted.contains("+"));
+            assertFalse(encrypted.contains("/"));
+            String decrypted = CryptoUtil.decrypt(encrypted);
+            assertEquals(original, decrypted);
+        }
     }
 }
